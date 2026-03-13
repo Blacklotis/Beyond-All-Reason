@@ -1,0 +1,106 @@
+{
+  "_comments": [
+    "Build Suggestion profile (JSON).",
+    "UnitDef names list: https://github.com/beyond-all-reason/Beyond-All-Reason/blob/master/language/en/units.json",
+    "Time supports: seconds, MM:SS, HH:MM:SS",
+    "Reactive trigger supports threshold keys (metalPercentGte, energyPercentGte, metalIncomeGte, energyIncomeGte, etc)",
+    "Recurring income scaling: metalIncomeStep / energyIncomeStep (+ optional unitsPerStep, maxDesired)",
+    "Complete example is under _example; copy from there and then delete _example."
+  ],
+  "_example": {
+    "armada": {
+      "build": [
+        { "unitDefName": "armlab", "time": "00:00" },
+        { "unitDefName": "armmex", "time": "01:20" }
+      ],
+      "reactiveTriggers": [
+        {
+          "unitDefName": "nano",
+          "trigger": { "energyIncomeStep": 200 },
+          "cause": "Energy income supports another Construction Turret",
+          "info": "1 turret per 200 e/s income",
+          "delaySeconds": 2
+        },
+        {
+          "unitDefName": "energy storage",
+          "trigger": { "metalIncomeStep": 500 },
+          "cause": "Metal income needs more Energy Storage",
+          "info": "1 energy storage per 500 m/s income",
+          "delaySeconds": 2
+        },
+        { "unitDefName": "energy storage", "trigger": { "energyPercentGte": 90 }, "cause": "Energy storage near full (>= 90%)", "delaySeconds": 2 },
+        { "unitDefName": "metal storage", "trigger": { "metalPercentGte": 75 }, "cause": "Metal storage near full (>= 75%)", "delaySeconds": 2 }
+      ]
+    }
+  },
+  "name": "default",
+  "armada": {
+    "build": [
+      { "unitDefName": "armlab", "time": "00:00" }
+    ],
+    "reactiveTriggers": [
+      {
+        "unitDefName": "armnanotc",
+        "trigger": { "energyIncomeStep": 200 },
+        "cause": "Energy income supports another Construction Turret",
+        "info": "1 turret per 200 e/s income",
+        "delaySeconds": 2
+      },
+      {
+        "unitDefName": "armestor",
+        "trigger": { "metalIncomeStep": 500 },
+        "cause": "Metal income needs more Energy Storage",
+        "info": "1 energy storage per 500 m/s income",
+        "delaySeconds": 2
+      },
+      { "unitDefName": "armestor", "trigger": { "energyPercentGte": 90 }, "cause": "Energy storage near full (>= 90%)", "delaySeconds": 2 },
+      { "unitDefName": "armmstor", "trigger": { "metalPercentGte": 75 }, "cause": "Metal storage near full (>= 75%)", "delaySeconds": 2 }
+    ]
+  },
+  "cortex": {
+    "build": [
+      { "unitDefName": "corlab", "time": "00:00" }
+    ],
+    "reactiveTriggers": [
+      {
+        "unitDefName": "cornanotc",
+        "trigger": { "energyIncomeStep": 200 },
+        "cause": "Energy income supports another Construction Turret",
+        "info": "1 turret per 200 e/s income",
+        "delaySeconds": 2
+      },
+      {
+        "unitDefName": "corestor",
+        "trigger": { "metalIncomeStep": 500 },
+        "cause": "Metal income needs more Energy Storage",
+        "info": "1 energy storage per 500 m/s income",
+        "delaySeconds": 2
+      },
+      { "unitDefName": "corestor", "trigger": { "energyPercentGte": 90 }, "cause": "Energy storage near full (>= 90%)", "delaySeconds": 2 },
+      { "unitDefName": "cormstor", "trigger": { "metalPercentGte": 75 }, "cause": "Metal storage near full (>= 75%)", "delaySeconds": 2 }
+    ]
+  },
+  "legion": {
+    "build": [
+      { "unitDefName": "leglab", "time": "00:00" }
+    ],
+    "reactiveTriggers": [
+      {
+        "unitDefName": "nano",
+        "trigger": { "energyIncomeStep": 200 },
+        "cause": "Energy income supports another Construction Turret",
+        "info": "1 turret per 200 e/s income",
+        "delaySeconds": 2
+      },
+      {
+        "unitDefName": "energy storage",
+        "trigger": { "metalIncomeStep": 500 },
+        "cause": "Metal income needs more Energy Storage",
+        "info": "1 energy storage per 500 m/s income",
+        "delaySeconds": 2
+      },
+      { "unitDefName": "energy storage", "trigger": { "energyPercentGte": 90 }, "cause": "Energy storage near full (>= 90%)", "delaySeconds": 2 },
+      { "unitDefName": "metal storage", "trigger": { "metalPercentGte": 75 }, "cause": "Metal storage near full (>= 75%)", "delaySeconds": 2 }
+    ]
+  }
+}

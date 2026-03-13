@@ -1,0 +1,25 @@
+{
+  "_comments": [
+    "Tech profile example",
+    "UnitDef names list: https://github.com/beyond-all-reason/Beyond-All-Reason/blob/master/language/en/units.json"
+  ],
+  "name": "tech",
+  "armada": {
+    "build": [
+      { "unitDefName": "armlab", "time": "02:00" }
+    ],
+    "reactiveTriggers": []
+  },
+  "cortex": {
+    "build": [
+      { "unitDefName": "corlab", "time": "02:00" }
+    ],
+    "reactiveTriggers": []
+  },
+  "legion": {
+    "build": [
+      { "unitDefName": "leglab", "time": "02:00" }
+    ],
+    "reactiveTriggers": []
+  }
+}
